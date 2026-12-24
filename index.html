@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProfileHub | Profile Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4fb;
+    color: #252744;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(120deg, #5145cd, #9175ed);
+    color: white;
+    padding: 25px 8%;
+    box-shadow: 0 5px 20px #5145cd30;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav span {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 30px;
+    animation: fadeIn .8s ease;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #777b99;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+}
+
+.form-box {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #24245c12;
+    margin-bottom: 40px;
+}
+
+.form-box h2 {
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555873;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    transition: .25s;
+}
+
+input:focus, textarea:focus {
+    border-color: #7061df;
+    box-shadow: 0 0 0 3px #7061df18;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.photo-area {
+    border: 2px dashed #c9c3ed;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    background: #faf9ff;
+}
+
+.photo-area input {
+    border: none;
+    padding: 10px;
+}
+
+#preview {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    margin: 12px auto 0;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px #5145cd30;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.primary {
+    background: linear-gradient(120deg, #5145cd, #9175ed);
+    color: white;
+}
+
+.secondary {
+    background: #eeeeF8;
+    color: #555;
+}
+
+.danger {
+    background: #fff0f0;
+    color: #d33;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#count {
+    background: #e8e4ff;
+    color: #5145cd;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #24245c0c;
+    animation: slideUp .5s ease both;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px #5145cd20;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e9e5ff;
+    margin-bottom: 14px;
+    border: 4px solid #eeeaff;
+}
+
+.card h3 {
+    margin-bottom: 7px;
+}
+
+.card .job {
+    color: #7061df;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.card .email {
+    margin: 10px 0;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.card-actions button {
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    background: white;
+    border-radius: 15px;
+    grid-column: 1 / -1;
+}
+
+#message {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .field.full {
+        grid-column: auto;
+    }
+    .hero h1 {
+        font-size: 27px;
+    }
+    .form-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">✦ ProfileHub</div>
+        <span>Profile Management System</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Build Your Profile ✨</h1>
+    <p>Create, manage and showcase your personal profile.</p>
+</section>
+
+<main class="container">
+
+    <section class="form-box">
+        <h2 id="formTitle">Create Your Profile</h2>
+
+        <div id="message"></div>
+
+        <form id="profileForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input name="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input name="email" type="email" required
+                           placeholder="example@gmail.com">
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input name="phone" placeholder="Enter phone number">
+                </div>
+
+                <div class="field">
+                    <label>Job Title</label>
+                    <input name="job" placeholder="e.g. Software Engineer">
+                </div>
+
+                <div class="field full">
+                    <label>About Me</label>
+                    <textarea name="bio"
+                        placeholder="Write something about yourself..."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Profile Photo</label>
+                    <div class="photo-area">
+                        <p>📸 Choose your profile picture</p>
+                        <input type="file" id="photo" name="photo"
+                               accept="image/png,image/jpeg,image/webp">
+                        <img id="preview" alt="Photo preview">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit" id="saveBtn">
+                    Create Profile
+                </button>
+                <button class="secondary" type="button"
+                        onclick="resetForm()">Clear</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Our Members</h2>
+            <span id="count">0 Profiles</span>
+        </div>
+
+        <div class="profiles" id="profiles"></div>
+    </section>
+
+</main>
+
+<script>
+const API = "/api/profiles";
+let editingId = null;
+
+const form = document.getElementById("profileForm");
+const preview = document.getElementById("preview");
+const photoInput = document.getElementById("photo");
+const message = document.getElementById("message");
+
+function showMessage(text, error = false) {
+    message.textContent = text;
+    message.style.color = error ? "#d33" : "#218838";
+}
+
+photoInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) {
+        preview.style.display = "none";
+        return;
+    }
+
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+        showMessage("Choose a valid image up to 5 MB.", true);
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+});
+
+async function loadProfiles() {
+    const response = await fetch(API);
+    const profiles = await response.json();
+
+    const container = document.getElementById("profiles");
+    container.innerHTML = "";
+
+    document.getElementById("count").textContent =
+        profiles.length + " Profiles";
+
+    if (profiles.length === 0) {
+        container.innerHTML =
+            '<div class="empty">👤 No profiles yet. Create your first profile!</div>';
+        return;
+    }
+
+    profiles.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.className = "avatar";
+        img.alt = "Profile photo";
+        img.src = p.photo || "https://placehold.co/100x100?text=User";
+
+        const name = document.createElement("h3");
+        name.textContent = p.name;
+
+        const job = document.createElement("div");
+        job.className = "job";
+        job.textContent = p.job || "Member";
+
+        const email = document.createElement("p");
+        email.className = "email";
+        email.textContent = p.email;
+
+        const phone = document.createElement("p");
+        phone.textContent = p.phone || "";
+
+        const bio = document.createElement("p");
+        bio.textContent = p.bio || "";
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "primary";
+        edit.textContent = "Edit";
+        edit.onclick = () => editProfile(p.id);
+
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "Delete";
+        del.onclick = () => deleteProfile(p.id);
+
+        actions.append(edit, del);
+        card.append(img, name, job, email, phone, bio, actions);
+        container.appendChild(card);
+    });
+}
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = new FormData(form);
+    const url = editingId ? `${API}/${editingId}` : API;
+    const method = editingId ? "PUT" : "POST";
+
+    const button = document.getElementById("saveBtn");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+        const response = await fetch(url, {
+            method: method,
+            body: data
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Something went wrong");
+        }
+
+        showMessage(result.message);
+        resetForm();
+        await loadProfiles();
+
+    } catch (error) {
+        showMessage(error.message, true);
+    } finally {
+        button.disabled = false;
+        button.textContent = editingId ? "Update Profile" : "Create Profile";
+    }
+});
+
+async function editProfile(id) {
+    const response = await fetch(API);
+    const profiles = await response.json();
+    const p = profiles.find(item => item.id === id);
+
+    if (!p) return;
+
+    editingId = id;
+
+    form.elements.name.value = p.name;
+    form.elements.email.value = p.email;
+    form.elements.phone.value = p.phone || "";
+    form.elements.job.value = p.job || "";
+    form.elements.bio.value = p.bio || "";
+
+    photoInput.value = "";
+    preview.style.display = p.photo ? "block" : "none";
+    if (p.photo) preview.src = p.photo;
+
+    document.getElementById("formTitle").textContent = "Edit Profile";
+    document.getElementById("saveBtn").textContent = "Update Profile";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteProfile(id) {
+    if (!confirm("Are you sure you want to delete this profile?")) return;
+
+    const response = await fetch(`${API}/${id}`, {
+        method: "DELETE"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        showMessage(result.error || "Delete failed", true);
+        return;
+    }
+
+    showMessage(result.message);
+    await loadProfiles();
+}
+
+function resetForm() {
+    form.reset();
+    editingId = null;
+    preview.style.display = "none";
+
+    document.getElementById("formTitle").textContent = "Create Your Profile";
+    document.getElementById("saveBtn").textContent = "Create Profile";
+}
+
+loadProfiles();
+</script>
+
+</body>
+</html>
