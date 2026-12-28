@@ -1,7 +1,5 @@
 pipeline {
-    agent {
-        label 'docker-build'
-    }
+    agent any
 
     environment {
         IMAGE_NAME = 'profile-app'
