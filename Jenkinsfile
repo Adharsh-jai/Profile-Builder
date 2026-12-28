@@ -19,7 +19,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'SonarQube analysis placeholder'
+                echo 'SonarQube analysis placeholder done'
             }
         }
 
